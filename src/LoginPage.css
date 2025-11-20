@@ -1,0 +1,128 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f6f8;
+  margin: 0;
+  padding: 0;
+}
+
+.login-container {
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 20px;
+  border-radius: 8px;
+  background: transparent; /* Paper provides background */
+}
+
+.login-logo {
+  display: block;
+  margin: 0 auto 20px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 24px;
+  color: #333;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+form label {
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #555;
+}
+
+/* If native inputs are present, remove their native border to avoid double borders
+   and provide padding — most controls use MUI TextField below but this keeps fallbacks neat */
+.login-container input[type="text"],
+.login-container input[type="password"] {
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  box-sizing: border-box;
+  background: #ffffff;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.02) inset;
+}
+
+/* MUI TextField (outlined) styling inside login container */
+.login-container .MuiFormControl-root,
+.login-container .MuiTextField-root {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.login-container .MuiOutlinedInput-root {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.03);
+}
+
+.login-container .MuiOutlinedInput-notchedOutline {
+  border-color: #d6d6d6;
+}
+
+.login-container .MuiInputBase-input {
+  padding: 14px 16px !important;
+  font-size: 15px;
+}
+
+.login-container .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--primary, #007bff);
+  box-shadow: 0 0 0 4px rgba(0,123,255,0.06);
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.toggle-password-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #007bff;
+  cursor: pointer;
+}
+
+.error-message {
+  color: #e74c3c;
+  font-size: 14px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+/* style the MUI Button fallback if using native button */
+form button {
+  padding: 12px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+form button:hover {
+  background-color: #0056b3;
+}
+
+@media (max-width: 768px) {
+  .login-container { margin: 24px 12px; padding: 16px; }
+  .login-logo { width: 64px; height: 64px; }
+}
+
+@media (max-width: 420px) {
+  .login-container { margin: 12px 8px; }
+  form button { padding: 10px; font-size: 15px; }
+}

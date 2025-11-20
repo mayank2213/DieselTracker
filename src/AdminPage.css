@@ -1,0 +1,439 @@
+:root {
+  --primary: #007bff;
+  --accent: #00b894;
+  --bg-light: #f8f9fa;
+  --text-dark: #2c3e50;
+}
+
+/* Container */
+.admin-dashboard {
+  max-width: 1080px;
+  margin: 60px auto;
+  padding: 40px;
+  background: transparent;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  position: relative;
+  min-height: 80vh;
+}
+
+/* Heading */
+.admin-dashboard h2 {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 50px;
+  color: var(--text-dark);
+}
+
+/* Top bar */
+.top-bar {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+/* Cards */
+.card-container {
+  display: flex;
+  justify-content: center; /* center the cards container */
+  gap: 24px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.admin-card {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 380px; /* keep cards a reasonable width */
+  margin: 0 auto; /* center the card */
+  text-align: center; /* center content */
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.admin-card.active {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.admin-card h3, .admin-card .MuiTypography-h6, .admin-card .MuiTypography-subtitle1 {
+  margin: 0 0 6px 0;
+  font-size: 18px;
+}
+
+.admin-card p, .admin-card .MuiTypography-body2 {
+  margin: 0;
+  font-size: 13px;
+  color: inherit;
+}
+
+/* Table */
+.admin-content {
+  margin-top: 20px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  min-width: 900px;
+}
+
+.admin-table th {
+  background-color: #f1f3f5;
+  font-weight: 600;
+  color: var(--text-dark);
+  padding: 12px;
+  border-bottom: 1px solid #dcdcdc;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.admin-table td {
+  padding: 12px;
+  border-bottom: 1px solid #f0f0f0;
+  text-align: center;
+}
+
+.admin-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+/* Floating logout button */
+.logout-button {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background-color: #ff4d4f;
+  color: white;
+  border: none;
+  padding: 14px 20px;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  z-index: 100;
+}
+
+.logout-button:hover {
+  background-color: #d9363e;
+  transform: translateY(-2px);
+}
+
+.welcome-popup {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--primary);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  animation: fadeOut 4s forwards;
+  z-index: 1000;
+}
+
+@keyframes fadeOut {
+  0% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+}
+
+@media (max-width: 1024px) {
+  .admin-dashboard {
+    max-width: 960px;
+  }
+}
+
+@media (max-width: 768px) {
+  .card-container {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .admin-card {
+    width: 100%;
+    max-width: none;
+    padding: 16px;
+  }
+
+  .logout-button {
+    bottom: 16px;
+    right: 16px;
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+
+  .admin-dashboard {
+    padding: 20px;
+  }
+
+  .admin-dashboard h2 {
+    font-size: 22px;
+  }
+
+  .profile-info {
+    font-size: 14px;
+  }
+
+  .admin-table th,
+  .admin-table td {
+    font-size: 12px;
+    padding: 8px;
+  }
+}
+
+.chart-container {
+  margin-top: 40px;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.filter-bar {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.filter-bar select,
+.filter-bar input[type="date"] {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.export-button {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  margin-right: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.export-button:hover {
+  background-color: #009e7a;
+}
+
+/* Center the export/action buttons block when present */
+.admin-content .MuiStack-root {
+  justify-content: center;
+  align-items: center;
+}
+
+/* Input & placeholder (hint) styles — normalize across admin page */
+.admin-dashboard input,
+.admin-dashboard textarea,
+.admin-dashboard select,
+.admin-dashboard .MuiInputBase-input {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #e6e6e6;
+  background:transparent;
+  font-size: 15px;
+  color: var(--text-dark);
+  box-sizing: border-box;
+  height: 48px; /* uniform control height */
+  line-height: 1.2;
+  vertical-align: middle;
+}
+
+/* Ensure MUI root and form-control wrappers also align */
+.admin-dashboard .MuiInputBase-root,
+.admin-dashboard .MuiFormControl-root {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+.admin-dashboard .MuiInputBase-input {
+  height: 100%;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+/* Placeholder styling (cross-browser) */
+.admin-dashboard input::placeholder,
+.admin-dashboard textarea::placeholder,
+.admin-dashboard select::placeholder,
+.admin-dashboard .MuiInputBase-input::placeholder {
+  color: rgba(44, 62, 80, 0.55);
+  opacity: 1;
+  font-weight: 400;
+}
+
+.admin-dashboard input::-webkit-input-placeholder,
+.admin-dashboard textarea::-webkit-input-placeholder,
+.admin-dashboard select::-webkit-input-placeholder,
+.admin-dashboard .MuiInputBase-input::-webkit-input-placeholder {
+  color: rgba(44, 62, 80, 0.55);
+}
+
+.admin-dashboard input::-moz-placeholder,
+.admin-dashboard textarea::-moz-placeholder,
+.admin-dashboard select::-moz-placeholder,
+.admin-dashboard .MuiInputBase-input::-moz-placeholder {
+  color: rgba(44, 62, 80, 0.55);
+}
+
+/* Focus / active state */
+.admin-dashboard input:focus,
+.admin-dashboard textarea:focus,
+.admin-dashboard select:focus,
+.admin-dashboard .MuiInputBase-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(0, 184, 148, 0.08);
+}
+
+/* Date input tweaks */
+.admin-dashboard input[type="date"] {
+  padding: 10px 12px;
+  height: 48px;
+}
+
+.admin-dashboard input[type="date"]::-webkit-calendar-picker-indicator {
+  right: 12px;
+  opacity: 0.9;
+}
+
+/* Make inputs full width inside card-like containers */
+.admin-dashboard .admin-card input,
+.admin-dashboard .admin-card textarea,
+.admin-dashboard .admin-card select {
+  width: 100%;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .admin-dashboard input,
+  .admin-dashboard textarea,
+  .admin-dashboard select,
+  .admin-dashboard .MuiInputBase-input {
+    padding: 10px 12px;
+    font-size: 15px;
+    height: 44px;
+  }
+  .admin-dashboard .MuiInputBase-root,
+  .admin-dashboard .MuiFormControl-root {
+    min-height: 44px;
+  }
+}
+
+/* Popup & confirmation */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.popup-box {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.popup-box h3 {
+  margin-bottom: 20px;
+  font-size: 20px;
+  color: var(--text-dark);
+  text-align: center;
+}
+
+#popupContent p {
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #333;
+}
+
+.popup-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.popup-buttons button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.popup-buttons button:first-child {
+  background-color: #ff7675;
+  color: white;
+}
+
+.popup-buttons button:first-child:hover {
+  background-color: #d63031;
+}
+
+.popup-buttons button:last-child {
+  background-color: #00cec9;
+  color: white;
+}
+
+.popup-buttons button:last-child:hover {
+  background-color: #00b894;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
